@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CS Asmi Aroskar — 15 Laps Grand Prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Background Music: Vienna by Billy Joel -->
+  <audio id="bg-music" src="music/song.mp3" loop preload="auto"></audio>
+
+  <!-- Evident Monochrome Doodle Background -->
+  <div id="bg-doodles" class="bg-doodles" aria-hidden="true"></div>
+
+  <!-- Doodle Rain Overlay -->
+  <div id="doodle-rain" class="doodle-rain" aria-hidden="true"></div>
+
+  <!-- Opening Screen: Small Centered Navy Blue CS Coat -->
+  <section id="coat-screen" class="coat-screen">
+    <div class="coat-wrapper">
+      <div class="coat-header-tag">🏁 15-Lap Grand Prix • Case File</div>
+
+      <div id="navy-coat" class="navy-coat" role="button" tabindex="0" aria-label="Open Navy Blue CS Coat">
+        <div class="coat-collar">
+          <div class="shirt-v">
+            <span class="advocate-band"></span>
+          </div>
+        </div>
+
+        <!-- Coat Interior (Revealed when flaps open) -->
+        <div class="coat-interior">
+          <div id="coat-note-paper" class="coat-note-paper">
+            <div class="note-paper-header">
+              <span>✉️ Race Briefing</span>
+              <span class="legal-stamp">CS • LAP 1</span>
+            </div>
+            <pre id="start-note-text" class="note-body-text">Loading note...</pre>
+            <button id="start-race-btn" class="start-race-btn">
+              🏎️ Lights Out &amp; Away We Go!
+            </button>
+          </div>
+        </div>
+
+        <!-- Left & Right Animated Navy Coat Flaps -->
+        <div class="coat-flap coat-flap-left">
+          <div class="coat-lapel-left"></div>
+          <div class="coat-pocket"></div>
+          <div class="coat-button"></div>
+          <div class="coat-button"></div>
+        </div>
+
+        <div class="coat-flap coat-flap-right">
+          <div class="coat-lapel-right"></div>
+          <div class="name-tag">
+            <span class="name-tag-pin"></span>
+            <span class="name-tag-role">COMPANY SECRETARY EXECUTIVE</span>
+            <span class="name-tag-name">Asmi Aroskar</span>
+          </div>
+          <div class="coat-pocket"></div>
+        </div>
+      </div>
+
+      <div id="coat-click-hint" class="click-here-pill bounce-pulse">
+        👆 Tap to open CS Executive Asmi Aroskar's BLUE Coat
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Vertical 15-Lap F1 S-Track -->
+  <main id="journey-stage" class="journey-stage hidden">
+    <!-- Clean Top Bar (No Note Button) -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <span class="brand-badge">🏎️ Car 115•108 — 15 Laps</span>
+        <span class="brand-sub">Scroll or tap laps • Tap Pit Pillars for milestones</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="music-toggle-btn" class="pill-btn" title="Toggle Vienna - Billy Joel">
+          <span class="music-disc" id="music-disc">🎵</span>
+          <span id="music-label">Vienna</span>
+        </button>
+        <button id="replay-rain-btn" class="pill-btn" title="Replay Doodle Rain">
+          ✨ Rain
+        </button>
+      </div>
+    </header>
+
+    <!-- Vertical Zig-Zag S-Curve F1 Circuit + Red F1 Car + 15 Laps -->
+    <section id="s-track-wrapper" class="s-track-wrapper">
+      <svg id="s-road-svg" class="s-road-svg" aria-hidden="true">
+        <path id="s-road-kerb" class="s-road-kerb" fill="none" />
+        <path id="s-road-bg" class="s-road-bg" fill="none" />
+        <path id="s-road-dash" class="s-road-dash" fill="none" />
+      </svg>
+
+      <!-- Moving Red F1 Car (115 • 108) -->
+      <div id="f1-car" class="f1-car" aria-hidden="true">
+        <div class="f1-wing-rear"></div>
+        <div class="f1-body">
+          <span class="f1-number">115•108</span>
+          <div class="f1-cockpit"></div>
+        </div>
+        <div class="f1-wing-front"></div>
+        <span class="f1-tyre t1"></span>
+        <span class="f1-tyre t2"></span>
+        <span class="f1-tyre t3"></span>
+        <span class="f1-tyre t4"></span>
+      </div>
+
+      <!-- 15 Lap Cards + Hidden Pit Stop Milestone Pillars + Podium -->
+      <div id="stops-list" class="stops-list"></div>
+    </section>
+
+    <!-- Sticky Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button id="prev-btn" class="nav-btn">◀ Prev</button>
+      <span id="nav-progress" class="nav-progress">Lap 1 / 15</span>
+      <button id="next-btn" class="nav-btn primary">Next ▶</button>
+    </nav>
+  </main>
+
+  <!-- Pit Stop & Podium Milestone Modal -->
+  <div id="milestone-modal" class="note-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="note-modal-backdrop" id="modal-backdrop"></div>
+    <div class="note-modal-card">
+      <div id="modal-ribbon-top" class="modal-ribbon-top hidden">
+        <span class="modal-bow">🎀🍾🏆</span>
+        <span class="ribbon-strip"></span>
+      </div>
+
+      <button id="close-modal-btn" class="close-modal-btn" aria-label="Close">✕</button>
+
+      <div class="modal-header">
+        <span id="modal-badge" class="legal-stamp">PIT STOP</span>
+        <h2 id="modal-title">Pit Box</h2>
+      </div>
+
+      <!-- Car in the Pit / Champagne Podium Visual -->
+      <div id="pit-visual" class="pit-visual">
+        <div class="pit-lane-box">
+          <span class="pit-sign">PIT BOX • 115•108</span>
+          <div class="f1-car in-pit">
+            <div class="f1-wing-rear"></div>
+            <div class="f1-body">
+              <span class="f1-number">115•108</span>
+              <div class="f1-cockpit"></div>
+            </div>
+            <div class="f1-wing-front"></div>
+            <span class="f1-tyre t1"></span>
+            <span class="f1-tyre t2"></span>
+            <span class="f1-tyre t3"></span>
+            <span class="f1-tyre t4"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podium Champagne Visual (only for Final Podium) -->
+      <div id="podium-visual" class="podium-visual hidden">
+        <div class="champagne-celebration">🍾 ✨ 🏆 ✨ 🥂</div>
+        <div class="podium-steps">
+          <div class="podium-step p2">2</div>
+          <div class="podium-step p1">1<br /><small>CS Executive Asmi</small></div>
+          <div class="podium-step p3">3</div>
+        </div>
+      </div>
+
+      <!-- Hidden Milestone Photo (NCLT or Friends) -->
+      <div id="modal-photo-wrap" class="modal-photo-wrap hidden">
+        <img id="modal-photo" src="" alt="Milestone memory" />
+      </div>
+
+      <pre id="modal-note-content" class="note-body-text"></pre>
+
+      <div class="modal-footer">
+        <button id="modal-continue-btn" class="start-race-btn">Back to Track 🏎️</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="doodles.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
